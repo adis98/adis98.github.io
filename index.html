@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Reyes — PhD Candidate, Electrical &amp; Computer Engineering</title>
+<meta name="description" content="Personal academic site of Jordan Reyes, PhD candidate in Electrical &amp; Computer Engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     EDIT ME: replace "Jordan Reyes" and all bracketed content
+     throughout this file with your own details.
+     ============================================================ -->
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__mark" href="#about">
+      <span class="mark__glyph">JR</span>
+      <span class="mark__label">SHEET&nbsp;INDEX</span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Site sections">
+      <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-about" id="tab-about" data-tab="about"><span class="tab__num">01</span>About</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-research" id="tab-research" data-tab="research"><span class="tab__num">02</span>Research</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-publications" id="tab-publications" data-tab="publications"><span class="tab__num">03</span>Publications</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-teaching" id="tab-teaching" data-tab="teaching"><span class="tab__num">04</span>Teaching</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-cv" id="tab-cv" data-tab="cv"><span class="tab__num">05</span>CV</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-contact" id="tab-contact" data-tab="contact"><span class="tab__num">06</span>Contact</button>
+    </nav>
+    <button class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="tabs-mobile" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="panel is-active" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+    <div class="hero">
+      <div class="hero__intro">
+        <p class="eyebrow">Ph.D. Candidate — Electrical &amp; Computer Engineering</p>
+        <h1>Jordan Reyes</h1>
+        <p class="hero__thesis">I build low-power sensing systems that let small devices understand the world without draining their batteries — or their users' patience.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#cv" data-goto="cv">View datasheet (CV) &rarr;</a>
+          <a class="btn btn--ghost" href="#publications" data-goto="publications">Read publications</a>
+        </div>
+      </div>
+
+      <table class="titleblock" aria-label="Profile summary">
+        <tbody>
+          <tr><th>Dept.</th><td>Electrical &amp; Computer Engineering</td></tr>
+          <tr><th>Inst.</th><td>[Your University]</td></tr>
+          <tr><th>Advisor</th><td>Prof. [Advisor Name]</td></tr>
+          <tr><th>Lab</th><td>[Lab / Group Name]</td></tr>
+          <tr><th>Status</th><td>Year 3 of 5 — PhD Candidate</td></tr>
+          <tr><th>Location</th><td>[City, Country]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="measure" role="list" aria-label="Highlights">
+      <div class="measure__item" role="listitem">
+        <span class="measure__line" aria-hidden="true"></span>
+        <span class="measure__value">6</span>
+        <span class="measure__label">Publications</span>
+      </div>
+      <div class="measure__item" role="listitem">
+        <span class="measure__line" aria-hidden="true"></span>
+        <span class="measure__value">2022&ndash;Present</span>
+        <span class="measure__label">In the PhD program</span>
+      </div>
+      <div class="measure__item" role="listitem">
+        <span class="measure__line" aria-hidden="true"></span>
+        <span class="measure__value">3</span>
+        <span class="measure__label">Courses TA'd</span>
+      </div>
+      <div class="measure__item" role="listitem">
+        <span class="measure__line" aria-hidden="true"></span>
+        <span class="measure__value">1</span>
+        <span class="measure__label">Patent filed</span>
+      </div>
+    </div>
+
+    <div class="about-body">
+      <h2 class="section-title"><span class="section-title__num">§1</span>About</h2>
+      <p>I'm a PhD candidate in the [Lab / Group Name] at [Your University], advised by Prof. [Advisor Name]. My research sits at the intersection of embedded systems and signal processing — I design hardware and algorithms that let battery-powered devices sense their environment for months or years on a single coin cell.</p>
+      <p>Before starting my PhD, I completed my [B.S./M.S.] in [Field] at [Previous Institution], where I worked on [brief description of earlier project]. Outside the lab, I [one honest, specific detail — e.g. "maintain an open-source firmware toolkit" or "mentor undergraduates in the campus IEEE chapter"].</p>
+      <p>I'm always happy to talk about ultra-low-power design, energy harvesting, or graduate school in general — reach out via the <a href="#contact" data-goto="contact">contact</a> tab.</p>
+    </div>
+  </section>
+
+  <!-- ===================== RESEARCH ===================== -->
+  <section class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" hidden>
+    <h2 class="section-title"><span class="section-title__num">§2</span>Research</h2>
+    <p class="section-intro">A selection of ongoing and completed projects. Each is annotated like a figure in a lab notebook — click through for details.</p>
+
+    <div class="projects">
+      <article class="project">
+        <p class="project__fig">FIG. 01</p>
+        <h3>Sub-µW Wake-Up Radios for Ambient Sensing</h3>
+        <p>Designing an always-on wake-up receiver that lets battery-free sensor nodes stay dormant for years and respond to events in under 2 ms. Currently under review at [Conference/Journal].</p>
+        <p class="project__tags"><span>hardware</span><span>RF</span><span>low-power</span></p>
+        <a class="project__link" href="#" data-goto="publications">Related publication &rarr;</a>
+      </article>
+
+      <article class="project">
+        <p class="project__fig">FIG. 02</p>
+        <h3>Energy-Aware Scheduling for Harvesting-Powered Nodes</h3>
+        <p>A scheduling algorithm that adapts sensing frequency to real-time energy availability, tested on a solar-harvesting testbed of 40 nodes deployed on [location/context].</p>
+        <p class="project__tags"><span>firmware</span><span>energy harvesting</span><span>systems</span></p>
+        <a class="project__link" href="#" data-goto="publications">Related publication &rarr;</a>
+      </article>
+
+      <article class="project">
+        <p class="project__fig">FIG. 03</p>
+        <h3>Open-Source Toolkit for Coin-Cell Profiling</h3>
+        <p>A small open-source hardware/software toolkit for characterizing power draw of embedded prototypes at microsecond resolution. Used by [N] labs to date.</p>
+        <p class="project__tags"><span>open-source</span><span>tools</span></p>
+        <a class="project__link" href="https://github.com/yourusername" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section class="panel" id="panel-publications" role="tabpanel" aria-labelledby="tab-publications" hidden>
+    <h2 class="section-title"><span class="section-title__num">§3</span>Publications</h2>
+    <p class="section-intro">Reverse chronological. * denotes equal contribution. A full list is also on <a href="#" target="_blank" rel="noopener">Google Scholar</a>.</p>
+
+    <ol class="pubs">
+      <li class="pub">
+        <p class="pub__meta">2026 &middot; [Conference / Journal Name]</p>
+        <h3 class="pub__title">Title of your most recent paper goes here</h3>
+        <p class="pub__authors">Jordan Reyes, [Coauthor Name], [Advisor Name]</p>
+        <p class="pub__links"><a href="#">PDF</a><a href="#">Code</a><a href="#">Bibtex</a></p>
+      </li>
+      <li class="pub">
+        <p class="pub__meta">2025 &middot; [Conference / Journal Name]</p>
+        <h3 class="pub__title">Second paper title — describe the core contribution</h3>
+        <p class="pub__authors">[Coauthor Name]*, Jordan Reyes*, [Advisor Name]</p>
+        <p class="pub__links"><a href="#">PDF</a><a href="#">Code</a><a href="#">Bibtex</a></p>
+      </li>
+      <li class="pub">
+        <p class="pub__meta">2024 &middot; [Workshop Name]</p>
+        <h3 class="pub__title">Workshop paper — early results on a subproblem</h3>
+        <p class="pub__authors">Jordan Reyes, [Advisor Name]</p>
+        <p class="pub__links"><a href="#">PDF</a></p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================== TEACHING ===================== -->
+  <section class="panel" id="panel-teaching" role="tabpanel" aria-labelledby="tab-teaching" hidden>
+    <h2 class="section-title"><span class="section-title__num">§4</span>Teaching</h2>
+    <p class="section-intro">Teaching assistantships and mentoring.</p>
+
+    <table class="teaching-table">
+      <thead>
+        <tr><th>Term</th><th>Course</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Fall 2025</td><td>ECE 340 — Embedded Systems</td><td>Teaching Assistant</td></tr>
+        <tr><td>Spring 2025</td><td>ECE 210 — Circuits &amp; Signals</td><td>Head TA</td></tr>
+        <tr><td>Fall 2024</td><td>ECE 340 — Embedded Systems</td><td>Teaching Assistant</td></tr>
+      </tbody>
+    </table>
+
+    <p class="section-intro" style="margin-top:2.5rem;">I've also mentored [N] undergraduate researchers on projects related to [topic], and served as a judge for [event/competition].</p>
+  </section>
+
+  <!-- ===================== CV ===================== -->
+  <section class="panel" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
+    <h2 class="section-title"><span class="section-title__num">§5</span>CV</h2>
+    <div class="datasheet">
+      <div class="datasheet__text">
+        <p class="section-intro" style="margin:0 0 1.5rem;">Full CV available as a PDF — education, publications, awards, and skills in one document.</p>
+        <a class="btn btn--primary" href="assets/cv.pdf" download>Download CV (PDF) &rarr;</a>
+      </div>
+      <table class="titleblock titleblock--compact" aria-label="CV summary">
+        <tbody>
+          <tr><th>Education</th><td>B.S. [Field], [University], 2022</td></tr>
+          <tr><th>Awards</th><td>[Award name], [Year]</td></tr>
+          <tr><th>Skills</th><td>Embedded C/C++, Python, PCB design, RF measurement</td></tr>
+          <tr><th>Updated</th><td>Jul 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" hidden>
+    <h2 class="section-title"><span class="section-title__num">§6</span>Contact</h2>
+    <p class="section-intro">Best reached by email. I try to reply within a few days.</p>
+
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:jordan.reyes@example.edu">
+        <span class="contact-item__label">Email</span>
+        <span class="contact-item__value">jordan.reyes@example.edu</span>
+      </a>
+      <a class="contact-item" href="https://github.com/yourusername" target="_blank" rel="noopener">
+        <span class="contact-item__label">GitHub</span>
+        <span class="contact-item__value">github.com/yourusername</span>
+      </a>
+      <a class="contact-item" href="https://scholar.google.com" target="_blank" rel="noopener">
+        <span class="contact-item__label">Google Scholar</span>
+        <span class="contact-item__value">Publication list &amp; citations</span>
+      </a>
+      <a class="contact-item" href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">
+        <span class="contact-item__label">LinkedIn</span>
+        <span class="contact-item__value">linkedin.com/in/yourusername</span>
+      </a>
+      <a class="contact-item" href="https://orcid.org" target="_blank" rel="noopener">
+        <span class="contact-item__label">ORCID</span>
+        <span class="contact-item__value">0000-0000-0000-0000</span>
+      </a>
+      <div class="contact-item contact-item--static">
+        <span class="contact-item__label">Office</span>
+        <span class="contact-item__value">[Building, Room], [University]</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 Jordan Reyes &middot; <span class="footer__rev">rev. 2026.07</span></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

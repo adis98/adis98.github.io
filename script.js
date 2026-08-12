@@ -1,68 +1,31 @@
-const bibtexData = {
-  "harpoon2026": `@inproceedings{shankar2026harpoon,
-  title     = {Harpoon: Generalised Manifold Guidance for Conditional Tabular Diffusion},
-  author    = {Shankar, Aditya and Wang, Yuandou and Hai, Rihan and Chen, Lydia},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2026}
-}`,
-  "wavestitch2026": `@inproceedings{shankar2026wavestitch,
-  title     = {WaveStitch: Flexible and Fast Conditional Time Series Generation with Diffusion Models},
-  author    = {Shankar, Aditya and Chen, Lydia and van Deursen, Arie and Hai, Rihan},
-  booktitle = {ACM SIGMOD},
-  year      = {2026}
-}`,
-  // ...one entry per publication
-};
-
-document.querySelectorAll('.pub__links a[data-bibtex-key]').forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const key = link.getAttribute('data-bibtex-key');
-    const text = bibtexData[key];
-    if (!text) return;
-
-    navigator.clipboard.writeText(text).then(() => {
-      const original = link.textContent;
-      link.textContent = 'Copied!';
-      setTimeout(() => { link.textContent = original; }, 1500);
-    });
-  });
-});
 (function () {
   const tabs = Array.from(document.querySelectorAll(".tab"));
-  const panels = Array.from(document.querySelectorAll(".panel"));
   const tabsContainer = document.querySelector(".tabs");
   const navToggle = document.getElementById("navToggle");
 
-  function activate(name, { updateHash = true, focusTab = false } = {}) {
-    tabs.forEach((tab) => {
-      const isMatch = tab.dataset.tab === name;
-      tab.classList.toggle("is-active", isMatch);
-      tab.setAttribute("aria-selected", String(isMatch));
-      if (isMatch && focusTab) tab.focus();
-    });
-    panels.forEach((panel) => {
-      const isMatch = panel.id === `panel-${name}`;
-      panel.classList.toggle("is-active", isMatch);
-      panel.hidden = !isMatch;
-    });
-    if (updateHash) {
-      history.replaceState(null, "", `#${name}`);
-    }
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#${id}`);
     tabsContainer.classList.remove("is-open");
     navToggle.setAttribute("aria-expanded", "false");
   }
 
+  // Tabs: use their href="#panel-xxx" directly
   tabs.forEach((tab) => {
-    tab.addEventListener("click", () => activate(tab.dataset.tab));
+    tab.addEventListener("click", (e) => {
+      e.preventDefault();
+      const id = tab.getAttribute("href").replace("#", "");
+      scrollToId(id);
+    });
   });
 
-  // Any in-page link with data-goto jumps to that tab
+  // data-goto elements: map "about" -> "panel-about"
   document.querySelectorAll("[data-goto]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.preventDefault();
-      activate(el.dataset.goto);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToId(`panel-${el.dataset.goto}`);
     });
   });
 
@@ -71,10 +34,27 @@ document.querySelectorAll('.pub__links a[data-bibtex-key]').forEach(link => {
     navToggle.setAttribute("aria-expanded", String(open));
   });
 
-  // Deep link on load (e.g. yoursite.com/#publications)
+  // Deep link on load
   const initial = window.location.hash.replace("#", "");
-  const validNames = tabs.map((t) => t.dataset.tab);
-  if (initial && validNames.includes(initial)) {
-    activate(initial, { updateHash: false });
+  if (initial) {
+    const el = document.getElementById(initial);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
   }
+
+  // Highlight the tab whose section is currently in view
+  const panels = Array.from(document.querySelectorAll(".panel"));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tabs.forEach((tab) => {
+            tab.classList.toggle("is-active", tab.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  panels.forEach((panel) => observer.observe(panel));
 })();

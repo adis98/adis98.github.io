@@ -1,3 +1,33 @@
+const bibtexData = {
+  "harpoon2026": `@inproceedings{shankar2026harpoon,
+  title     = {Harpoon: Generalised Manifold Guidance for Conditional Tabular Diffusion},
+  author    = {Shankar, Aditya and Wang, Yuandou and Hai, Rihan and Chen, Lydia},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026}
+}`,
+  "wavestitch2026": `@inproceedings{shankar2026wavestitch,
+  title     = {WaveStitch: Flexible and Fast Conditional Time Series Generation with Diffusion Models},
+  author    = {Shankar, Aditya and Chen, Lydia and van Deursen, Arie and Hai, Rihan},
+  booktitle = {ACM SIGMOD},
+  year      = {2026}
+}`,
+  // ...one entry per publication
+};
+
+document.querySelectorAll('.pub__links a[data-bibtex-key]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const key = link.getAttribute('data-bibtex-key');
+    const text = bibtexData[key];
+    if (!text) return;
+
+    navigator.clipboard.writeText(text).then(() => {
+      const original = link.textContent;
+      link.textContent = 'Copied!';
+      setTimeout(() => { link.textContent = original; }, 1500);
+    });
+  });
+});
 (function () {
   const tabs = Array.from(document.querySelectorAll(".tab"));
   const panels = Array.from(document.querySelectorAll(".panel"));
